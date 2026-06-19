@@ -1,0 +1,82 @@
+# ─── Dependencies ───────────────────────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# ─── Environment & Secrets ──────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+.env.development
+.env.test
+.env.production
+*.secret
+*.secrets
+.secret
+secrets/
+
+# ─── Build Outputs ──────────────────────────────────────────────────────────
+dist/
+build/
+out/
+.next/
+.turbo/
+*.tsbuildinfo
+
+# ─── Soroban / Stellar ──────────────────────────────────────────────────────
+# Compiled contract WASM artifacts
+target/
+**/*.wasm
+# Soroban contract IDs and deployment state
+.soroban/
+contract-ids.json
+deployed.json
+
+# ─── ZK Circuit Artifacts ───────────────────────────────────────────────────
+# These are large generated files, not source code
+**/*.r1cs
+**/*.sym
+**/*.wtns
+**/*.wasm
+# Proving and verification keys (can be huge — multi-GB ptau files)
+**/*.zkey
+**/*.ptau
+**/*.key
+# snarkjs generated verifier contract (JSON + Solidity) — regenerate from circuit
+**/verification_key.json
+**/verifier.sol
+**/verifier.json
+# Compiled circuit JS
+circuits/build/
+circuits/compiled/
+
+# ─── Logs ───────────────────────────────────────────────────────────────────
+*.log
+*.log.*
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+turbo.log
+
+# ─── OS & Editor ────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ─── Testing ────────────────────────────────────────────────────────────────
+coverage/
+.nyc_output/
+
+# ─── Misc ───────────────────────────────────────────────────────────────────
+*.tgz
+.cache/
+tmp/
+temp/
