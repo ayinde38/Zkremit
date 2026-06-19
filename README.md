@@ -49,19 +49,19 @@ zkremit/
 
 ## Getting Started
 
-> Prerequisites: Node.js >= 20, pnpm, Rust, Stellar CLI
-
 ```bash
 # Clone the repo
-git clone https://github.com/zkremit/zkremit
-cd zkremit
+git clone https://github.com/ayinde38/Zkremit
+cd Zkremit
 
-# Install dependencies
-pnpm install
+# Run the setup script — installs all required tools automatically
+bash scripts/setup.sh
 
 # Run the web app in development
 pnpm dev
 ```
+
+The setup script handles everything: Node.js, pnpm, Rust, Stellar CLI, circom, and snarkjs. Works on macOS and Ubuntu/Debian Linux.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) to start contributing.
 
