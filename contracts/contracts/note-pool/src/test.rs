@@ -111,3 +111,28 @@ fn test_get_path() {
     assert_eq!(path1.len(), 3);
     assert_eq!(path1.get(0).unwrap(), c0); // Sibling of index 1 is index 0
 }
+
+#[test]
+fn test_poseidon_vectors() {
+    let env = Env::default();
+    
+    // Hash 1
+    let mut input = [0u8; 32];
+    input[31] = 1;
+    let input_bytes = BytesN::from_array(&env, &input);
+    let h1 = poseidon::poseidon_hash_1(&env, &input_bytes);
+    
+    // 18586133768512220936620570745912940619677854269274689475585506675881198879027
+    let expected_h1 = soroban_sdk::U256::from_str(&env, "18586133768512220936620570745912940619677854269274689475585506675881198879027").to_be_bytes();
+    assert_eq!(h1.to_array(), expected_h1.into());
+
+    // Hash 2
+    let mut right = [0u8; 32];
+    right[31] = 2;
+    let right_bytes = BytesN::from_array(&env, &right);
+    let h2 = poseidon::hash(&env, &input_bytes, &right_bytes);
+    
+    // 7853200120776062878684798364095072458815029376092732009249414926327459813530
+    let expected_h2 = soroban_sdk::U256::from_str(&env, "7853200120776062878684798364095072458815029376092732009249414926327459813530").to_be_bytes();
+    assert_eq!(h2.to_array(), expected_h2.into());
+}

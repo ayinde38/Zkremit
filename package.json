@@ -19,12 +19,15 @@
     "clean": "turbo run clean"
   },
   "devDependencies": {
+    "prettier": "^3.3.0",
     "turbo": "latest",
-    "typescript": "^5.4.5",
-    "prettier": "^3.3.0"
+    "typescript": "^5.4.5"
   },
   "engines": {
     "node": ">=20.0.0"
   },
-  "packageManager": "pnpm@9.0.0"
+  "packageManager": "pnpm@9.0.0",
+  "dependencies": {
+    "circomlibjs": "^0.1.7"
+  }
 }
