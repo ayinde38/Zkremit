@@ -1,11 +1,21 @@
 #![no_std]
 
-use soroban_sdk::{contract, contractimpl, symbol_short, vec, Bytes, BytesN, Env, Vec};
+use soroban_sdk::{contract, contractimpl, contractevent, Bytes, BytesN, Env, Vec};
 
-mod poseidon; 
+pub mod poseidon; 
+pub mod poseidon_constants;
+pub mod field;
 mod storage;
 
 use storage::{Error, *};
+
+/// Event emitted when a new commitment is inserted into the Merkle tree.
+#[contractevent(topics = ["inserted"])]
+pub struct CommitmentInserted {
+    pub index: u32,
+    pub commitment: BytesN<32>,
+    pub new_root: BytesN<32>,
+}
 
 #[contract]
 pub struct NotePoolContract;
@@ -27,7 +37,7 @@ impl NotePoolContract {
         let mut zero_bytes = Bytes::new(&env);
         zero_bytes.append(&Bytes::from_slice(&env, b"nothing up my sleeve"));
         
-        let mut curr_zero_hash = env.crypto().sha256(&zero_bytes);
+        let mut curr_zero_hash = BytesN::from(env.crypto().sha256(&zero_bytes));
         set_zero_hash(&env, 0, &curr_zero_hash);
 
         for level in 1..=depth {
@@ -85,10 +95,12 @@ impl NotePoolContract {
         set_next_index(&env, index + 1);
 
         // Emit an event
-        env.events().publish(
-            (symbol_short!("inserted"), index),
-            curr_hash,
-        );
+        CommitmentInserted {
+            index,
+            commitment: commitment.clone(),
+            new_root: curr_hash.clone(),
+        }
+        .publish(&env);
 
         Ok(index)
     }
