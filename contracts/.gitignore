@@ -4,3 +4,7 @@ target
 # Local settings
 .soroban
 .stellar
+
+# Cost-measurement snapshots — bench_execution_costs builds several throwaway
+# envs per run, so these churn on every invocation and carry no assertions.
+contracts/*/test_snapshots/test/bench_execution_costs.*.json

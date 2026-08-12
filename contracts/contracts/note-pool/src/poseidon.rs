@@ -1,6 +1,3 @@
-#[cfg(test)]
-extern crate std;
-
 use soroban_sdk::{Bytes, BytesN, Env, U256};
 use crate::field;
 use crate::poseidon_constants::{get_constants_t2, get_constants_t3};
@@ -59,26 +56,6 @@ fn get_mds_entry(t: usize, i: usize, j: usize) -> &'static str {
     }
 }
 
-fn print_state(env: &Env, label: &str, r: u32, state: &soroban_sdk::Vec<U256>) {
-    #[cfg(test)]
-    {
-        extern crate alloc;
-        let mut vals = alloc::vec::Vec::new();
-        for i in 0..state.len() {
-            let sdk_val = state.get(i).unwrap();
-            let guest_val = field::from_sdk(env, &sdk_val);
-            vals.push(alloc::format!(
-                "0x{:016x}{:016x}{:016x}{:016x}",
-                guest_val.0[3],
-                guest_val.0[2],
-                guest_val.0[1],
-                guest_val.0[0]
-            ));
-        }
-        std::println!("ROUND {}: {}: state = {:?}", r, label, vals);
-    }
-}
-
 fn poseidon_t(env: &Env, inputs: &[U256], t: usize) -> U256 {
     // 1. Fetch constants
     let c_strs = match t {
@@ -98,7 +75,7 @@ fn poseidon_t(env: &Env, inputs: &[U256], t: usize) -> U256 {
     let mut c_idx = 0;
 
     for r in 0..total_rounds {
-        print_state(env, "before ark", r, &state);
+
         // AddRoundConstants
         for i in 0..t {
             let s_val = state.get(i as u32).unwrap();
@@ -106,7 +83,7 @@ fn poseidon_t(env: &Env, inputs: &[U256], t: usize) -> U256 {
             state.set(i as u32, field::add(env, &s_val, &c_val));
             c_idx += 1;
         }
-        print_state(env, "after ark", r, &state);
+
 
         // SubWords (S-box)
         for i in 0..t {
@@ -115,7 +92,7 @@ fn poseidon_t(env: &Env, inputs: &[U256], t: usize) -> U256 {
                 state.set(i as u32, field::pow5(env, &s_val));
             }
         }
-        print_state(env, "after sbox", r, &state);
+
 
         // MixLayer
         let mut new_state = soroban_sdk::Vec::<U256>::new(env);
@@ -134,7 +111,7 @@ fn poseidon_t(env: &Env, inputs: &[U256], t: usize) -> U256 {
             new_state.set(i as u32, sum);
         }
         state = new_state;
-        print_state(env, "after mix", r, &state);
+
     }
 
     state.get(0).unwrap()
